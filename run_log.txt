@@ -1,0 +1,35 @@
+(.venv) D:\CS\AIS477\Lab08 (2)\Lab08\sql_swarm>python swarm.py
+
+Question (or quit): Who are the top 3 artists by number of tracks?
+[Supervisor] -> Analyst
+[Analyst] attempt 1:
+SELECT a.Name, COUNT(t.TrackId) AS TrackCount
+FROM artists a
+JOIN albums al ON a.ArtistId = al.ArtistId
+JOIN tracks t ON al.AlbumId = t.AlbumId
+GROUP BY a.ArtistId, a.Name
+ORDER BY TrackCount DESC
+LIMIT 3;
+[Supervisor] -> Reviewer
+Run this query? (yes/no): yes
+[Reviewer] APPROVED: APPROVED
+[Supervisor] -> Reporter
+[Reporter] The top three artists by number of tracks are Iron Maiden with 213 tracks, U2 with 135 tracks, and Led Zeppelin with 114 tracks.
+
+Question (or quit): What about the top 5?
+[Supervisor] -> Analyst
+[Analyst] attempt 1:
+SELECT a.Name, COUNT(t.TrackId) AS TrackCount
+FROM artists a
+JOIN albums al ON a.ArtistId = al.ArtistId
+JOIN tracks t ON al.AlbumId = t.AlbumId
+GROUP BY a.ArtistId, a.Name
+ORDER BY TrackCount DESC
+LIMIT 5;
+[Supervisor] -> Reviewer
+Run this query? (yes/no): yes
+[Reviewer] APPROVED: APPROVED
+[Supervisor] -> Reporter
+[Reporter] The top five artists by track count are Iron Maiden with 213 tracks, followed by U2 with 135, Led Zeppelin with 114, Metallica with 112, and Deep Purple with 92.
+
+Question (or quit): quit
